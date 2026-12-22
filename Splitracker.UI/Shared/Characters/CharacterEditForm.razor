@@ -1,6 +1,8 @@
 ﻿@using Splitracker.Domain
 @using MudBlazor.Utilities
+@using MudBlazor.Extensions
 @using System.Collections.Immutable
+@using System.Threading
 @using System.Timers
 @using Splitracker.Domain.Commands
 
@@ -101,7 +103,7 @@
         <MudCheckBox
             Style="@($"grid-row: {row}; grid-column: 1")"
             T="bool"
-            @bind-Checked="newHasCustomColor"/>
+            @bind-Value="newHasCustomColor"/>
         <div
             style="@($"grid-row: {row}; grid-column: 2/4")"
             @onclick="() => { if (!newHasCustomColor) newHasCustomColor = true; }">
@@ -109,7 +111,7 @@
                 Disabled="@(!newHasCustomColor)"
                 Label="Avatar Farbe"
                 @bind-Value="newColor"
-                DisableAlpha="@true"
+                ShowAlpha="@false"
                 PickerVariant="PickerVariant.Inline"
                 ColorPickerMode="ColorPickerMode.RGB"/>
         </div>
@@ -147,9 +149,9 @@
                 Text="(Für Spielleiter)">
                 <MudCheckBox
                     T="bool?"
-                    UnCheckedColor="Color.Default"
+                    UncheckedColor="Color.Default"
                     Color="Color.Error"
-                    @bind-Checked="newIsOpponent"
+                    @bind-Value="newIsOpponent"
                     TriState="@(Template != null)"
                     Label="Ist Gegner*in"/>
             </MudTooltip>
@@ -161,11 +163,11 @@
                 style="@($"grid-row: {row++}")"
                 class="full">
                 <MudAutocomplete
-                    T="Tag?"
+                    T="Tag"
                     Label="Tag hinzufügen"
                     ValueChanged="@addTag"
                     Clearable="@true"
-                    OnClearButtonClick="@(async () => await tagSearchField!.Clear())"
+                    OnClearButtonClick="@(async () => await tagSearchField!.ClearAsync())"
                     SearchFunc="@searchTags"
                     ToStringFunc="@(t => t is { Name: { } n } ? n : "")"
                     OnKeyUp="@tagSearchKeyUp"
@@ -178,11 +180,12 @@
                 @foreach (var tag in newTags)
                 {
                     <MudChip
+                        T="Tag"
                         @key="tag.Id"
                         Value="@tag"
                         Text="@tag.Name"
                         Variant="Variant.Filled"
-                        OnClose="@(deleteTag)"/>
+                        OnClose="@(_ => deleteTag(tag))"/>
                 }
             </div>
         }
@@ -294,7 +297,7 @@
 
     bool dummyAvatarPreviewSelected = false;
 
-    MudAutocomplete<Tag?>? tagSearchField;
+    MudAutocomplete<Tag>? tagSearchField;
     ITagRepositoryHandle? tags;
     Dictionary<string, Tag> tagsById = new();
 
@@ -326,14 +329,14 @@
         newTags.AddRange(character.TagIds.Select(t => tagsById.GetValueOrDefault(t)).OfType<Tag>());
     }
 
-    Task<IEnumerable<Tag>> searchTags(string? query)
+    Task<IEnumerable<Tag>> searchTags(string? query, CancellationToken cancellationToken)
     {
         return Task.FromResult((tags?.Tags.Select(t => t.Tag)).SearchTags(newTags, query));
     }
 
     void tagSearchKeyUp(KeyboardEventArgs obj)
     {
-        if (obj.Key == "Enter" && tagSearchField is { Value: { } selectedTag })
+        if (obj.Key == "Enter" && tagSearchField?.GetState(x => x.Value) is { } selectedTag)
         {
             addTag(selectedTag);
         }
@@ -347,7 +350,7 @@
         }
 
         newTags.Add(selectedTag);
-        tagSearchField?.Clear();
+        tagSearchField?.ClearAsync();
     }
 
     void refreshTags()
@@ -443,12 +446,12 @@
         }
     }
 
-    void deleteTag(MudChip chip)
+    void deleteTag(Tag tag)
     {
-        newTags.Remove((Tag)chip.Value);
+        newTags.Remove(tag);
         if (tagSearchField != null)
         {
-            _ = tagSearchField.Clear(); 
+            _ = tagSearchField.ClearAsync();
         }
     }
 

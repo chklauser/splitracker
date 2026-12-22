@@ -32,7 +32,8 @@ where TSelf : SubscriptionBase<TSelf, TValue, THandle>
             .Distinct(StringComparer.Ordinal)
             .ToImmutableDictionary(
                 id => id,
-                id => store.Changes().ForDocument(id).Subscribe(this)
+                id => store.Changes().ForDocument(id).Subscribe(this),
+                StringComparer.Ordinal
             );
     }
     
@@ -165,7 +166,7 @@ where TSelf : SubscriptionBase<TSelf, TValue, THandle>
                     "Subscriptions changed, removing {ExistingCount} and adding {RequiredCount}",
                     existingKeys.Count, requiredKeys.Count);
 
-                var subscriptions = ImmutableDictionary.CreateBuilder<string, IDisposable>();
+                var subscriptions = ImmutableDictionary.CreateBuilder<string, IDisposable>(StringComparer.Ordinal);
 
                 // Add subscriptions that have not changed
                 subscriptions.AddRange(existingSubscriptions.Where(s => !existingKeys.Contains(s.Key)));

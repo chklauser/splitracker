@@ -35,7 +35,7 @@ public class FlagContextHolder
 
             log.Log(LogLevel.Debug, "Flag context changed (old={Old}, new={New})", context, value);
             context = value;
-            Source.NotifyChangedAsync(value);
+            _ = Source.NotifyChangedAsync(value);
             Changed?.Invoke(this, EventArgs.Empty);
         }
     }

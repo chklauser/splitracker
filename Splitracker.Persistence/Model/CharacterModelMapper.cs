@@ -50,7 +50,7 @@ static class CharacterModelMapper
             model.SplinterPoints.toDomain(template.SplinterPoints.Max),
             actionShorthands.ToImmutableDictionary(),
             model.IsOpponent ?? template.IsOpponent,
-            model.TagIds.Concat(template.TagIds).ToImmutableHashSet(),
+            model.TagIds.Concat(template.TagIds).ToImmutableHashSet(StringComparer.Ordinal),
             model.TemplateId,
             model.InsertedAt);
     }
@@ -129,7 +129,7 @@ static class CharacterModelMapper
     {
         return new(character.Id, character.Name, character.Lp.toDbModel(), character.Fo.toDbModel()) {
             ActionShorthands = character.ActionShorthands.Values
-                .OrderBy(x => x.Id)
+                .OrderBy(x => x.Id, StringComparer.Ordinal)
                 .Select(x => x.ToDbModel())
                 .ToList(),
             CustomColor = character.CustomColor,

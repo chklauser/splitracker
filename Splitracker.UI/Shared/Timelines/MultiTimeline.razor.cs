@@ -43,7 +43,7 @@ public partial class MultiTimeline
     protected string Classnames =>
         new CssBuilder("multi-timeline")
             .AddClass($"multi-timeline-vertical")
-            .AddClass($"multi-timeline-position-{convertTimelinePosition().ToDescriptionString()}")
+            .AddClass($"multi-timeline-position-{convertTimelinePosition().ToString().ToLowerInvariant()}")
             .AddClass($"multi-timeline-align-end")
             .AddClass($"multi-timeline-modifiers", !DisableModifiers)
             .AddClass(Class)

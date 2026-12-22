@@ -25,14 +25,14 @@ public sealed partial class MultiTimelineItem : MudComponentBase, IDisposable
 
     string dotClassnames =>
         new CssBuilder("multi-timeline-item-dot")
-            .AddClass($"multi-timeline-dot-size-{Size.ToDescriptionString()}")
+            .AddClass($"multi-timeline-dot-size-{Size.ToString().ToLowerInvariant()}")
             .AddClass($"multi-elevation-{Elevation.ToString(CultureInfo.InvariantCulture)}")
             .Build();
 
     string dotInnerClassnames =>
         new CssBuilder("multi-timeline-item-dot-inner")
             .AddClass($"multi-timeline-dot-fill", Variant == Variant.Filled)
-            .AddClass($"multi-timeline-dot-{Color.ToDescriptionString()}")
+            .AddClass($"multi-timeline-dot-{Color.ToString().ToLowerInvariant()}")
             .Build();
 
     public static string ComputeGridPosition(int track, int offset, int span, int height) =>

@@ -31,12 +31,14 @@ static class GroupModelMapper
                 .OfType<Character>()
                 .ToImmutableDictionary(
                 c => c!.Id,
-                c => c.ToDomain(templates)
+                c => c.ToDomain(templates),
+                StringComparer.Ordinal
             ),
             hasTimeline,
             JoinCode: dbGroup.JoinCode,
             Members: dbGroup.Members.ToImmutableDictionary(m => m.UserId,
-                m => new GroupMembership(m.UserId, m.Role.ToDomain())));
+                m => new GroupMembership(m.UserId, m.Role.ToDomain()),
+                StringComparer.Ordinal));
     }
     
     public static Domain.GroupRole ToDomain(this GroupRole role)

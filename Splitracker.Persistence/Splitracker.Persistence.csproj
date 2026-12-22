@@ -9,15 +9,11 @@
 
     <ItemGroup>
       <PackageReference Include="JetBrains.Annotations" />
-      <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
-      <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
-      <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />        
       <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
       <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" />
       <PackageReference Include="RavenDB.Client" />
       <PackageReference Include="RavenMigrations" />
       <PackageReference Include="Riok.Mapperly" />
-      <PackageReference Include="System.Linq.Async" />
     </ItemGroup>
 
 </Project>

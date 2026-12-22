@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Security.Cryptography.X509Certificates;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -33,7 +34,9 @@ public static class PersistenceServiceProviderConfig
             var store = new DocumentStore {
                 Urls = opts.Urls.ToArray(),
                 Database = opts.Database,
-                Certificate = new(tolerateNestedWorkingDir(opts.CertificatePath), readCertificatePassword(opts)),
+                Certificate = X509CertificateLoader.LoadPkcs12FromFile(
+                    tolerateNestedWorkingDir(opts.CertificatePath),
+                    readCertificatePassword(opts)),
             };
             CustomizeStore(store);
             store.Initialize();

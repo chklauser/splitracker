@@ -202,7 +202,7 @@
         <MudButton
             OnClick="@submit"
             Disabled="@(!isValid)"
-            Icon="@Icons.Material.Filled.Add"
+            StartIcon="@Icons.Material.Filled.Add"
             Color="Color.Success">
             @(Shorthand != null ? "Änderungen speichern" : $"{typeObject} erstellen")
         </MudButton>
@@ -212,7 +212,7 @@
 @code {
 
     [CascadingParameter]
-    public required MudDialogInstance MudDialog { get; set; }
+    public required IMudDialogInstance MudDialog { get; set; }
 
     [Parameter]
     [EditorRequired]

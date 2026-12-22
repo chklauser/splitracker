@@ -1,13 +1,13 @@
 ﻿services:
   raven:
-    image: ravendb/ravendb:5.4-ubuntu-latest
+    image: ravendb/ravendb:7.2-ubuntu-latest
     volumes:
       - type: volume
         source: raven_data
-        target: /opt/RavenDB/Server/RavenData
+        target: /var/lib/ravendb/data
       - type: volume
         source: raven_settings
-        target: /opt/RavenDB/config
+        target: /etc/ravendb
     environment:
       RAVEN_Setup_Mode: 'None'
       RAVEN_Security_UnsecuredAccessAllowed: 'PrivateNetwork'

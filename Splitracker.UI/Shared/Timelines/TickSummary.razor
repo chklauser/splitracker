@@ -24,6 +24,7 @@
                 @foreach (var c in chars)
                 {
                     <MudChip
+                        T="string"
                         @key="c.Id"
                         Variant="Variant.Outlined">
                         @c.Name
@@ -41,6 +42,7 @@
                 @foreach (var c in chars)
                 {
                     <MudChip
+                        T="string"
                         @key="c.Id"
                         Variant="Variant.Outlined">
                         @c.Name

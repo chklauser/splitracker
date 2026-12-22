@@ -79,8 +79,8 @@ builder.Services.AddDataProtection()
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.All;
-    options.KnownNetworks.Add(new(IPAddress.Any, 0));
-    options.KnownNetworks.Add(new(IPAddress.IPv6Any, 0));
+    options.KnownIPNetworks.Add(new(IPAddress.Any, 0));
+    options.KnownIPNetworks.Add(new(IPAddress.IPv6Any, 0));
 });
 
 builder.Services

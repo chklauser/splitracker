@@ -35,11 +35,11 @@
             T="Character"
             @bind-Value="selectedCharacter"
             Variant="Variant.Outlined"
-            PopoverClass="mud-popover-fixed"
+            PopoverFixed="@true"
             Required="true"
             Label="Charakter"
             Placeholder="Name..."
-            SearchFuncWithCancel="@searchCharacters"
+            SearchFunc="@searchCharacters"
             ResetValueOnEmptyText="@true"
             ToStringFunc="renderCharacterForCompletion"
             CoerceText="@true">
@@ -49,9 +49,10 @@
             </ItemTemplate>
         </MudAutocomplete>
         <MudSwitch
-            @bind-Checked="directToReady"
+            T="bool"
+            @bind-Value="directToReady"
             Label="Direkt abwarten"
-            LabelPosition="LabelPosition.Start"/>
+            LabelPlacement="Placement.Start"/>
         <MudNumericField
             T="int"
             Required="@true"

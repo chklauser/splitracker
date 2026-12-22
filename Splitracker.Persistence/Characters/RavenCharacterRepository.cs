@@ -165,7 +165,7 @@ class RavenCharacterRepository(
                     new() { BaseCapacity = create.FoBaseCapacity }) {
                     SplinterPoints = new() { Max = create.SplinterPointsMax, Used = 0 },
                     ActionShorthands = create.ActionShorthands.Values
-                        .OrderBy(v => v.Id)
+                        .OrderBy(v => v.Id, StringComparer.Ordinal)
                         .Select(x => x.ToDbModel())
                         .ToList(),
                     CustomColor = create.CustomColor,
@@ -184,10 +184,10 @@ class RavenCharacterRepository(
                 model.IsOpponent = edit.IsOpponent;
                 model.ActionShorthands = edit.ActionShorthands
                     .Values
-                    .OrderBy(x => x.Id)
+                    .OrderBy(x => x.Id, StringComparer.Ordinal)
                     .Select(x => x.ToDbModel())
                     .ToList();
-                model.TagIds = edit.TagIds.Order().ToList();
+                model.TagIds = edit.TagIds.Order(StringComparer.Ordinal).ToList();
                 break;
             case EditCharacterInstance edit:
                 if (edit.Name is { } newName)
@@ -349,7 +349,7 @@ class RavenCharacterRepository(
         log.Log(LogLevel.Debug, "Searching for characters returned {Count} results. UserId={UserId}",
             dbCharacters.Count, userId);
         var templates = await FetchTemplatesAsync(session, dbCharacters);
-        return dbCharacters.Select(c => c.ToDomain(templates)).OrderBy(c => c.Name).ToImmutableArray();
+        return dbCharacters.Select(c => c.ToDomain(templates)).OrderBy(c => c.Name, StringComparer.CurrentCulture).ToImmutableArray();
     }
 
     static IAsyncDocumentQuery<Character> byNameSearch(IAsyncDocumentSession session, string searchTerm, string userId)

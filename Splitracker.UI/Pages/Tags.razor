@@ -181,7 +181,7 @@
         {
             if (string.IsNullOrWhiteSpace(selectedTagName))
             {
-                if (await dialogs.ShowMessageBox(new() {
+                if (await dialogs.ShowMessageBoxAsync(new() {
                         Title = $"Tag {selectedTag.Tag.Name} löschen?",
                         Message = "Das Tag wird von allen Charakteren entfern. Diese Aktion kann nicht rückgängig gemacht werden.",
                         CancelText = "Abbrechen",

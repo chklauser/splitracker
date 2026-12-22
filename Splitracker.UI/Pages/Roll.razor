@@ -6,11 +6,10 @@
 
 <MudStack Justify="Justify.Center" AlignItems="AlignItems.Baseline" Class="mt-4">
     <MudChipSet
-        SelectedValues="@(new object[] { rollType })"
-        Filter="true"
-        Mandatory="true"
-        MultiSelection="false"
-        SelectedChipChanged="@(ch => rollType = (RollType)ch.Value)">
+        T="RollType"
+        @bind-SelectedValue="rollType"
+        CheckMark="true"
+        SelectionMode="SelectionMode.SingleSelection">
         <MudChip
             Value="RollType.Safe"
             Color="Color.Success">

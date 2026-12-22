@@ -36,7 +36,7 @@ public record Character(
             new(splinterPointsMax, 0),
             actionShorthands ?? ImmutableDictionary<string, ActionShorthand>.Empty,
             isOpponent,
-            tagIds ?? [],
+            tagIds ?? ImmutableHashSet<string>.Empty,
             null,
             default)
     {

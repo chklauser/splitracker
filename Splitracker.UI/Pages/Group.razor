@@ -218,7 +218,12 @@ else
 
     async Task copyToClipboard(string joinUrl)
     {
-        await clipboard.WriteTextAsync(joinUrl);
+        if (!await clipboard.TryWriteTextAsync(joinUrl))
+        {
+            snackbar.Add("Link konnte nicht in die Zwischenablage kopiert werden.", Severity.Error);
+            return;
+        }
+
         snackbar.Add("Link in die Zwischenablage kopiert!", configure: c =>
         {
             c.DuplicatesBehavior = SnackbarDuplicatesBehavior.Prevent;
@@ -248,7 +253,7 @@ else
 
     async Task resetTimelineButtonClicked()
     {
-        if (handle != null && await dialog.ShowMessageBox("Tickleiste zurücksetzen?", 
+        if (handle != null && await dialog.ShowMessageBoxAsync("Tickleiste zurücksetzen?", 
             "Alle Charaktere der Gruppe werden in den Zustand \"Abwarten\" versetzt. " +
                 "Effekte und Charaktere, die nicht zur Gruppe gehören, werden von der Tickleiste entfernt.", 
             yesText: "Kapiert, bitte zurücksetzen", cancelText: "Abbrechen", options: new() { CloseOnEscapeKey = true }) is true)

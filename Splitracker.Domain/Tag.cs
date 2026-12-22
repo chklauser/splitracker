@@ -18,14 +18,14 @@ public static class TagExtensions
         var availableTags = tags.Where(t => exclude?.All(n => n.Id != t.Id) ?? true);
         if (string.IsNullOrWhiteSpace(query))
         {
-            return availableTags.OrderBy(t => t.Name);
+            return availableTags.OrderBy(t => t.Name, StringComparer.CurrentCulture);
         }
 
         return availableTags
             .Select(t => (t, t.Name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase)))
             .Where(x => x.Item2 >= 0)
             .OrderBy(x => x.Item2)
-            .ThenBy(x => x.t.Name)
+            .ThenBy(x => x.t.Name, StringComparer.CurrentCulture)
             .Select(x => x.t);
     }
 }

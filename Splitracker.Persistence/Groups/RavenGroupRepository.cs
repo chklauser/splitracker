@@ -96,7 +96,7 @@ class RavenGroupRepository(
             dbCharacters.Count,
             userId);
         var templates = await RavenCharacterRepository.FetchTemplatesAsync(session, dbCharacters);
-        return dbCharacters.Select(c => c.ToDomain(templates)).OrderBy(c => c.Name).ToImmutableArray();
+        return dbCharacters.Select(c => c.ToDomain(templates)).OrderBy(c => c.Name, StringComparer.CurrentCulture).ToImmutableArray();
     }
 
     public async Task<JoinResult> GetByJoinCodeAsync(ClaimsPrincipal principal, string joinCode)

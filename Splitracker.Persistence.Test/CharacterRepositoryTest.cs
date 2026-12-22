@@ -460,7 +460,7 @@ public class CharacterRepositoryTest : RavenIntegrationTestBase
                 original.CustomColor,
                 original.ActionShorthands,
                 original.IsOpponent,
-                []));
+                ImmutableHashSet<string>.Empty));
         
         // Assert
         var updated = await fetchCharacterAsync(original.Id);
@@ -600,7 +600,7 @@ public class CharacterRepositoryTest : RavenIntegrationTestBase
                     0,
                     17)),
         default,
-        []);
+        ImmutableHashSet<string>.Empty);
 
     static EditCharacter editCharacterExample(
         string docId
@@ -638,7 +638,7 @@ public class CharacterRepositoryTest : RavenIntegrationTestBase
                     4,
                     16)),
         !CreateCharacterExample.IsOpponent,
-        []);
+        ImmutableHashSet<string>.Empty);
 
     #endregion
 }

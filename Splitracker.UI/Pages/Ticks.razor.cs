@@ -85,7 +85,7 @@ partial class Ticks : IAsyncDisposable, ITimelineDispatcher, ICharacterCommandRo
         }
         else
         {
-            newHandle.Updated += (_, _) => InvokeAsync(() =>
+            newHandle.Updated += (_, _) => _ = InvokeAsync(() =>
             {
                 characterPermissions = permissionsForTimeline(newHandle.Timeline);    
                 StateHasChanged();
@@ -99,7 +99,8 @@ partial class Ticks : IAsyncDisposable, ITimelineDispatcher, ICharacterCommandRo
     {
         return timeline.Characters.Values.ToImmutableDictionary(
             c => c.Id,
-            c => Permissions.InTheContextOf(c, timeline)
+            c => Permissions.InTheContextOf(c, timeline),
+            StringComparer.Ordinal
         );
     }
 
@@ -189,7 +190,7 @@ partial class Ticks : IAsyncDisposable, ITimelineDispatcher, ICharacterCommandRo
         get
         {
             static IEnumerable<Character> orderedAlphabetically(IEnumerable<Character> characters) =>
-                characters.OrderBy(c => c.Name);
+                characters.OrderBy(c => c.Name, StringComparer.CurrentCulture);
             IEnumerable<Character> orderedChronologically(IEnumerable<Character> characters) =>
                 characters.OrderBy(chronologicalPosition);
             var characters = handle?.Timeline.Characters.Values
