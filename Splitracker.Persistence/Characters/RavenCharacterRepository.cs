@@ -360,9 +360,10 @@ class RavenCharacterRepository(
             .Take(100);
     }
 
-    internal static async Task<IReadOnlyDictionary<string, Character>> FetchTemplatesAsync(IAsyncDocumentSession session, IEnumerable<Character> characters)
+    internal static async Task<IReadOnlyDictionary<string, Character>> FetchTemplatesAsync(IAsyncDocumentSession session, IEnumerable<Character?> characters)
     {
-        var templateIds = characters.Select(c => c.TemplateId).OfType<string>().ToHashSet(StringComparer.Ordinal);
+        // Groups and timelines can refer to characters that have since been deleted. RavenDB returns `null` for those.
+        var templateIds = characters.Select(c => c?.TemplateId).OfType<string>().ToHashSet(StringComparer.Ordinal);
         if (templateIds.Count == 0)
         {
             return ImmutableDictionary<string, Character>.Empty;
