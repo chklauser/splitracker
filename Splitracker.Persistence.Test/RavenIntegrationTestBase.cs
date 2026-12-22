@@ -12,7 +12,13 @@ public abstract class RavenIntegrationTestBase : RavenTestDriver
 {
     static RavenIntegrationTestBase()
     {
-        ConfigureServer(new(){AcceptEula = true});
+        ConfigureServer(new() {
+            Licensing = new() {
+                EulaAccepted = true,
+                // The tests only need features that are available without a license.
+                ThrowOnInvalidOrMissingLicense = false,
+            },
+        });
     }
 
     protected override void PreInitialize(IDocumentStore documentStore)

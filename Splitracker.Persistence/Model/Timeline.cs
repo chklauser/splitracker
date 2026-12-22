@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 
@@ -54,13 +55,16 @@ static class TimelineModelMapper
             .Where(c => c != null)
             .ToImmutableDictionary(
             c => c!.Id,
-            c => c!.ToDomain(templates));
+            c => c!.ToDomain(templates),
+            StringComparer.Ordinal);
         var effectsById = timeline.Effects.ToImmutableDictionary(
             e => e.Id,
-            e => e.toDomain(charactersById));
+            e => e.toDomain(charactersById),
+            StringComparer.Ordinal);
         var rolesByUserId = group.Members.ToImmutableDictionary(
             m => m.UserId,
-            m => m.Role.ToDomain());
+            m => m.Role.ToDomain(),
+            StringComparer.Ordinal);
         return new(timeline.Id!,
             group.Id!,
             group.Name,

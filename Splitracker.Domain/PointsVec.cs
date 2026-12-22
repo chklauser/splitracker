@@ -6,7 +6,7 @@ namespace Splitracker.Domain;
 
 public readonly partial record struct PointsVec(int Channeled, int Exhausted, int Consumed)
 {
-    public const string IncrementalExpressionPattern = @"([KEVkev0-9+-]|\s)*";
+    public const string IncrementalExpressionPattern = @"([KEVkev0-9+\-]|\s)*";
     
     public int this[PointType type] => type switch
     {
@@ -48,7 +48,7 @@ public readonly partial record struct PointsVec(int Channeled, int Exhausted, in
                 _ => ""
             } : "");
 
-    [GeneratedRegex(@"[kev+-]|(\d+)", RegexOptions.IgnoreCase, 500)]
+    [GeneratedRegex(@"[kev+-]|\d+", RegexOptions.IgnoreCase, 500)]
     private static partial Regex tokenPattern();
 
     public static PointsVec From(int points, PointType ty) =>

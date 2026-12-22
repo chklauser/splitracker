@@ -43,10 +43,24 @@
         var newFlags = await loadFlagsAsync() ?? flags.Context;
         if (newFlags.DarkMode == null)
         {
-            var prefersDarkMode = await js.InvokeAsync<bool>("splitrackerClientPrefersDarkMode");
-            newFlags = newFlags with { DarkMode = prefersDarkMode};
+            newFlags = newFlags with { DarkMode = await prefersDarkModeAsync() };
         }
         flags.Context = newFlags;
+    }
+
+    async Task<bool?> prefersDarkModeAsync()
+    {
+        try
+        {
+#pragma warning disable MA0119 // JS interop is available during initialization because the app is not pre-rendered (see _Host.cshtml)
+            return await js.InvokeAsync<bool>("splitrackerClientPrefersDarkMode");
+#pragma warning restore MA0119
+        }
+        catch (JSException e)
+        {
+            log.Log(LogLevel.Information, e, "Failed to detect preferred color scheme.");
+            return null;
+        }
     }
 
     // protected override async Task OnAfterRenderAsync(bool firstRender)

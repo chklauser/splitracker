@@ -27,7 +27,7 @@
                         IsFixed="true"
                         Value="@this">
                         <MudExpansionPanel
-                            @bind-IsExpanded="characterEditPanelOpen">
+                            @bind-Expanded="characterEditPanelOpen">
                             <TitleContent>
                                 <div
                                     class="d-flex gap-2 align-center align-content-center justify-start">
@@ -120,7 +120,7 @@
             Style="right: 6.5rem; bottom: 1.5rem;"
             Class="fixed z-100">
             <MudFab
-                DisableRipple="@true"
+                Ripple="@false"
                 StartIcon="@Icons.Material.Filled.EmojiPeople"
                 Color="@Color.Primary"
                 @onclick="toggleAddCharacterPanel"/>
@@ -135,7 +135,7 @@
             Style="right: 1.5rem; bottom: 1.5rem;"
             Class="fixed z-100">
             <MudFab
-                DisableRipple="@true"
+                Ripple="@false"
                 StartIcon="@Icons.Material.Filled.CrisisAlert"
                 Color="@Color.Primary"
                 @onclick="toggleAddEffectPanel"/>

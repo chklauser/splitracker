@@ -35,11 +35,10 @@
                 Wurf
             </MudText>
             <MudChipSet
-                SelectedValues="@(new object[] { rollType })"
-                Filter="true"
-                Mandatory="true"
-                MultiSelection="false"
-                SelectedChipChanged="@(ch => rollType = (RollType)ch.Value)">
+                T="RollType"
+                @bind-SelectedValue="rollType"
+                CheckMark="true"
+                SelectionMode="SelectionMode.SingleSelection">
                 <MudChip
                     Value="RollType.Safe"
                     Color="Color.Success">
@@ -253,7 +252,7 @@
 @code {
 
     [CascadingParameter]
-    public required MudDialogInstance MudDialog { get; set; }
+    public required IMudDialogInstance MudDialog { get; set; }
     
     [CascadingParameter]
     public required SessionContext Session { get; set; }

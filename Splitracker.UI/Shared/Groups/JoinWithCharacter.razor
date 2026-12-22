@@ -15,8 +15,9 @@
         </MudText>
         <MudAutocomplete
             T="Character"
+            @ref="characterField"
             ToStringFunc="renderCharacter"
-            SearchFuncWithCancel="searchCharacter"
+            SearchFunc="searchCharacter"
             CoerceText="@true"
             @bind-Value="selectedCharacter"
             Label="Charakter"
@@ -86,6 +87,7 @@
     public EventCallback OnJoined { get; set; }
 
     Character? selectedCharacter;
+    MudAutocomplete<Character>? characterField;
 
     string? newCharacterName;
 
@@ -111,6 +113,12 @@
         var auth = await AuthenticationState;
         await groupRepository.JoinWithExistingCharacterAsync(auth.User, Group, selectedCharacter!);
         selectedCharacter = null;
+        if (characterField != null)
+        {
+            // Resetting the bound value does not reset the text.
+            await characterField.ClearAsync();
+        }
+
         await OnJoined.InvokeAsync();
     }
 

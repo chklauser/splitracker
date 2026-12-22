@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Components.Web;
+using MudBlazor;
 using Splitracker.Domain;
 using Splitracker.Domain.Commands;
 
@@ -16,6 +18,7 @@ public partial class TimelineCreateEffectCard : IDisposable
 {
     EditContext? editContext;
     readonly Model model = new();
+    MudAutocomplete<Character>? characterField;
     
     [Parameter]
     [EditorRequired]
@@ -102,7 +105,7 @@ public partial class TimelineCreateEffectCard : IDisposable
         }
     }
     
-    Task<IEnumerable<Character>> completeCharacters(string? searchTerm)
+    Task<IEnumerable<Character>> completeCharacters(string? searchTerm, CancellationToken cancellationToken)
     {
         return string.IsNullOrWhiteSpace(searchTerm)
             ? Task.FromResult((IEnumerable<Character>)TimelineCharacters)
@@ -115,18 +118,35 @@ public partial class TimelineCreateEffectCard : IDisposable
         return character?.Name ?? string.Empty;
     }
     
-    void characterSelectionKeyUp(KeyboardEventArgs obj)
+    async Task characterSelectionKeyUp(KeyboardEventArgs obj)
     {
         if (obj.Code == "Enter" && model.SelectedCharacter is {} selected)
         {
-            model.AffectedCharacters.Add(selected);
+            if (model.AffectedCharacters.All(c => c.Id != selected.Id))
+            {
+                model.AffectedCharacters.Add(selected);
+            }
+
             model.SelectedCharacter = null;
+            if (characterField != null)
+            {
+                // Resetting the bound value does not reset the text.
+                await characterField.ClearAsync();
+            }
         } 
+    }
+
+    async Task validateAsync()
+    {
+        if (editContext != null)
+        {
+            await editContext.ValidateAsync();
+        }
     }
 
     async Task createEffectButtonClicked()
     {
-        if (editContext == null || !editContext.Validate())
+        if (editContext == null || !await editContext.ValidateAsync())
         {
             return;
         }

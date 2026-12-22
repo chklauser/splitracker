@@ -48,7 +48,7 @@
                 Placeholder="z.B. &quot;Benommen&quot;"
                 OnlyValidateIfDirty="@true"
                 Clearable="@true"
-                OnBlur="() => editContext?.Validate()"/>
+                OnBlur="validateAsync"/>
             <MudNumericField
                 T="int"
                 Required="@true"
@@ -60,7 +60,7 @@
                 Max="998"
                 DebounceInterval="300"
                 Variant="@Variant.Outlined"
-                OnBlur="() => editContext?.Validate()"/>
+                OnBlur="validateAsync"/>
             <MudNumericField
                 T="int"
                 Required="@true"
@@ -73,7 +73,7 @@
                 Max="999"
                 DebounceInterval="300"
                 Variant="@Variant.Outlined"
-                OnBlur="() => editContext?.Validate()"/>
+                OnBlur="validateAsync"/>
             <MudNumericField
                 T="int?"
                 Label="Intervall"
@@ -81,17 +81,17 @@
                 HelperText="Wiederkehrend innerhalb der Dauer (oder leer lassen)"
                 DebounceInterval="300"
                 Variant="@Variant.Outlined"
-                OnBlur="() => editContext?.Validate()"/>
-            <MudAutocomplete T="Character" ToStringFunc="renderCharacter" CoerceText="@true" @bind-Value="model.SelectedCharacter"
-                             SearchFunc="completeCharacters" Variant="@Variant.Outlined" PopoverClass="mud-popover-fixed"
+                OnBlur="validateAsync"/>
+            <MudAutocomplete T="Character" @ref="characterField" ToStringFunc="renderCharacter" CoerceText="@true" @bind-Value="model.SelectedCharacter"
+                             SearchFunc="completeCharacters" Variant="@Variant.Outlined" PopoverFixed="@true"
                              ResetValueOnEmptyText="@true" OnKeyUp="characterSelectionKeyUp"
                              Label="Betroffene Charaktere" Placeholder="Name + &lt;Enter&gt;"/>
-            <MudChipSet AllClosable="@true" SelectedChip="@null" >
+            <div>
                 @foreach (var c in model.AffectedCharacters)
                 {
-                    <MudChip  @key="c.Id" OnClose="() => model.AffectedCharacters.Remove(c)" Text="@c.Name"/>
+                    <MudChip T="string" @key="c.Id" OnClose="() => model.AffectedCharacters.Remove(c)" Text="@c.Name"/>
                 }
-            </MudChipSet>
+            </div>
         </MudCardContent>
     </MudCard>
 </EditForm>

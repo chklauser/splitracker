@@ -104,7 +104,7 @@ class RavenTimelineRepository(
         log.Log(LogLevel.Debug, "Searching for characters for timeline {TimelineId} returned {Count} results. UserId={UserId}",
             timelineId, dbCharacters.Count, userId);
         var templates = await RavenCharacterRepository.FetchTemplatesAsync(session, dbCharacters);
-        return dbCharacters.Select(c => c.ToDomain(templates)).OrderBy(c => c.Name).ToImmutableArray();
+        return dbCharacters.Select(c => c.ToDomain(templates)).OrderBy(c => c.Name, StringComparer.CurrentCulture).ToImmutableArray();
     }
     
     #endregion

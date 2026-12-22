@@ -11,7 +11,7 @@ public partial class NameGenerationService
 {
      public const char Placeholder = '\uFFFC';
      
-     [GeneratedRegex(@"\b((?<num>\d+)|(?<alpha>[a-z]+)|(?<ALPHA>[A-Z]+))\s*$", RegexOptions.ExplicitCapture)]
+     [GeneratedRegex(@"\b((?<num>\d+)|(?<alpha>[a-z]+)|(?<ALPHA>[A-Z]+))\s*$", RegexOptions.ExplicitCapture, 500)]
      private static partial Regex suffixPattern();
 
      public string InferTemplateName(string combinedName)

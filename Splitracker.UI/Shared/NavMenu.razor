@@ -84,16 +84,18 @@
             </TooltipContent>
             <ChildContent>
             <MudSwitch
-                @bind-Checked:get="stageMode"
-                @bind-Checked:set="setStageMode"
-                class="ml-2">
+                T="bool"
+                @bind-Value:get="stageMode"
+                @bind-Value:set="setStageMode"
+                Class="ml-2">
                 Präsentation
             </MudSwitch></ChildContent>
         </MudTooltip>
     }
     <MudSwitch
-        @bind-Checked="experimental"
-        class="ml-2">
+        T="bool"
+        @bind-Value="experimental"
+        Class="ml-2">
         Experimente
     </MudSwitch>
 </MudStack>
@@ -132,7 +134,7 @@
 
         if (stageMode && !newMode)
         {
-            if (await dialog.ShowMessageBox(title: "Präsentationsmodus verlassen?",
+            if (await dialog.ShowMessageBoxAsync(title: "Präsentationsmodus verlassen?",
                 message: "Bist du sicher, dass du den Präsentationsmodus verlassen willst? Wenn Spieler noch auf diesen Bildschirm sehen können, könnten sie Charaktere oder Gruppen sehen, die nicht für ihre Augen bestimmt sind.",
                 cancelText: "Abbrechen",
                 yesText: "Ja, Präsentationsmodus verlassen", 

@@ -15,11 +15,9 @@
 </MudText>
 
 @* existing actions *@
-<MudChipSet
-    Class="full"
-    Style="@($"grid-row: {row++}")"
-    AllClosable="@true"
-    SelectedChip="@null">
+<div
+    class="full"
+    style="@($"grid-row: {row++}")">
     @foreach (var shorthand in Shorthands.Values.Where(s => s.Type == Type).OrderBy(s => s.Name))
     {
         <MudTooltip
@@ -29,6 +27,7 @@
             ShowOnFocus="@(shorthand.Description != null)"
             ShowOnHover="@(shorthand.Description != null)">
             <MudChip
+                T="string"
                 OnClick="@(_ => editFlow(shorthand))"
                 OnClose="@(_ => removeShorthand(shorthand))">
                 @shorthand.Name
@@ -47,14 +46,14 @@
             </MudChip>
         </MudTooltip>
     }
-</MudChipSet>
+</div>
 
 @* add action *@
 <div
     class="default-control"
     style="@($"grid-row: {row++}")">
     <MudButton
-        Icon="@Icons.Material.Filled.Add"
+        StartIcon="@Icons.Material.Filled.Add"
         Color="Color.Success"
         OnClick="@addShorthand">
         @typeObject hinzufügen
@@ -104,7 +103,7 @@
             {x => x.Type, Type},
             {x => x.Shorthand, existingShorthand},
         };
-        var dialog = await dialogs.ShowAsync<ActionShorthandDialog>(string.Empty, parameters, new() { DisableBackdropClick = true });
+        var dialog = await dialogs.ShowAsync<ActionShorthandDialog>(string.Empty, parameters, new() { BackdropClick = false });
         var result = await dialog.Result;
 
         if (result is { Canceled: false, Data: ActionShorthand newShorthand})

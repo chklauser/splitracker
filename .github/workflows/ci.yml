@@ -6,7 +6,7 @@ on:
   pull_request: {}
 
 env:
-  HELM_VERSION: v3.11.1
+  HELM_VERSION: v3.22.2
 
 jobs:
   build:
@@ -18,15 +18,15 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up .NET SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
-          # NET 6 for Raven tests
+          # .NET 10 is the runtime of the embedded RavenDB server used by the tests
           dotnet-version: |
-            6.0.x
-            8.0.x
-      - uses: actions/cache@v3
+            10.0.x
+            11.0.x
+      - uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/Directory.Packages.props') }}-${{ hashFiles('**/*.csproj') }}
@@ -44,7 +44,7 @@ jobs:
       - name: Test
         run: dotnet test --configuration=Release --no-restore --no-build --verbosity=normal --results-directory ./TestResults /p:Version=${{ steps.choose_version.outputs.version }}
       - name: Test Report
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v3
         if: success() || failure()
         continue-on-error: true # Dependabot PRs are not allowed to upload things
         with:
@@ -67,7 +67,7 @@ jobs:
           docker push "$tag"
           docker logout registry.hz.klauser.link
       - name: Install helm
-        uses: azure/setup-helm@v3
+        uses: azure/setup-helm@v5
         with:
           version: ${{ env.HELM_VERSION }}
       - name: Dry run helm chart
@@ -91,9 +91,9 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install helm
-        uses: azure/setup-helm@v3
+        uses: azure/setup-helm@v5
         with:
           version: ${{ env.HELM_VERSION }}
       - name: Perform Deployment
@@ -127,9 +127,9 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install helm
-        uses: azure/setup-helm@v3
+        uses: azure/setup-helm@v5
         with:
           version: ${{ env.HELM_VERSION }}
       - name: Perform Deployment

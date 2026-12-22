@@ -1,11 +1,13 @@
 ﻿@using Splitracker.Domain
+@using MudBlazor.Extensions
 @using System.Collections.Immutable
+@using System.Threading
 
 @implements IDisposable
 
 <MudExpansionPanels Class="mb-6">
     <MudExpansionPanel
-        @bind-IsExpanded="expanded"
+        @bind-Expanded="expanded"
         HideIcon="true">
         <TitleContent>
             <MudText Typo="Typo.h5">Tags</MudText>
@@ -21,6 +23,7 @@
                     @foreach (var tag in selectedTags)
                     {
                         <MudChip
+                            T="string"
                             @key="@tag.Id"
                             Text="@tag.Name"/>
                     }
@@ -33,11 +36,12 @@
                     @foreach (var tag in selectedTags)
                     {
                         <MudChip
+                            T="Tag"
                             @key="@tag.Id"
                             Text="@tag.Name"
                             Value="@tag"
-                Variant="Variant.Filled"
-                            OnClose="@(ch => removeTag((Tag)ch.Value))"/>
+                            Variant="Variant.Filled"
+                            OnClose="@(_ => removeTag(tag))"/>
                     }
                 </div>
                 <MudStack Row>
@@ -119,14 +123,14 @@
         selectedTags.Add(t.Tag);
     }
 
-    Task<IEnumerable<Tag>> searchTags(string? query)
+    Task<IEnumerable<Tag>> searchTags(string? query, CancellationToken cancellationToken)
     {
         return Task.FromResult(PossibleTags.Select(t => t.Tag).SearchTags(selectedTags, query));
     }
 
     void tagSearchKeyUp(KeyboardEventArgs obj)
     {
-        if (obj.Key == "Enter" && tagSearchField is { Value: {} selectedTag } )
+        if (obj.Key == "Enter" && tagSearchField?.GetState(x => x.Value) is { } selectedTag)
         {
             addTag(selectedTag);
         }
@@ -140,7 +144,7 @@
         }
 
         selectedTags.Add(selectedTag);
-        tagSearchField?.Clear();
+        tagSearchField?.ClearAsync();
         onSelectedTagsChanged();
     }
 

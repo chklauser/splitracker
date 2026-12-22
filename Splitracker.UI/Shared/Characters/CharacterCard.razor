@@ -43,7 +43,7 @@
                             {
                                 <MudMenuItem
                                     Icon="@Icons.Material.Filled.AddLink"
-                                    OnAction="quickInstantiate">
+                                    OnClick="quickInstantiate">
                                     Instanz erstellen
                                 </MudMenuItem>
                             }
@@ -51,19 +51,19 @@
                             {
                                 <MudMenuItem
                                     Icon="@Icons.Material.Filled.LinkOff"
-                                    OnAction="quickUnlink">
+                                    OnClick="quickUnlink">
                                     Unabhängig machen
                                 </MudMenuItem>
                             }
                             <MudMenuItem
                                 Icon="@Icons.Material.Filled.ContentCopy"
-                                OnAction="@quickClone">
+                                OnClick="@quickClone">
                                 Klonen
                             </MudMenuItem>
                             <MudMenuItem
                                 Icon="@Icons.Material.Filled.DeleteForever"
                                 IconColor="Color.Secondary"
-                                OnAction="@quickDelete">
+                                OnClick="@quickDelete">
                                 Löschen
                             </MudMenuItem>
                         </MudMenu>
@@ -97,7 +97,7 @@
                 }
                 <MudTabs
                     KeepPanelsAlive="true"
-                    TabPanelClass="CharacterTab"
+                    TabButtonsClass="CharacterTab"
                     @bind-ActivePanelIndex="activePanelIndex">
                     <PoolEditor
                         Title="Leben"
@@ -241,7 +241,7 @@
 
     async Task quickDelete()
     {
-        var result = await dialogs.ShowMessageBox(new() {
+        var result = await dialogs.ShowMessageBoxAsync(new() {
             Title = "Charakter löschen",
             Message = $"Willst du {character.Name} wirklich löschen?",
             CancelText = "Abbrechen",

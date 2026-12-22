@@ -11,6 +11,10 @@ public class SectionOutlet : IComponent, IDisposable
     SectionRegistry registry = null!;
     Action<RenderFragment?> onChangeCallback = null!;
 
+    [Parameter]
+    [EditorRequired]
+    public required string Name { get; set; }
+
     public void Attach(RenderHandle renderHandle)
     {
         onChangeCallback = content => renderHandle.Render(content ?? EmptyRenderFragment);
@@ -19,14 +23,17 @@ public class SectionOutlet : IComponent, IDisposable
 
     public Task SetParametersAsync(ParameterView parameters)
     {
-        var suppliedName = parameters.GetValueOrDefault<string>("Name")
-            ?? throw new ArgumentException("Parameter Name is required.");
+        parameters.SetParameterProperties(this);
+        if (Name == null)
+        {
+            throw new ArgumentException("Parameter Name is required.");
+        }
 
-        if (suppliedName != subscribedName)
+        if (Name != subscribedName)
         {
             registry.Unsubscribe(subscribedName, onChangeCallback);
-            registry.Subscribe(suppliedName, onChangeCallback);
-            subscribedName = suppliedName;
+            registry.Subscribe(Name, onChangeCallback);
+            subscribedName = Name;
         }
 
         return Task.CompletedTask;
